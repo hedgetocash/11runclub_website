@@ -121,7 +121,7 @@ function Countdown() {
 }
 // Bekannte Longrun-Termine (jeweils 09:30 Uhr). Weitere Termine folgen —
 // hier ergänzen, sobald sie feststehen.
-const LONGRUN_DATES = ['2026-07-11T09:30:00', '2026-09-12T09:30:00']
+const LONGRUN_DATES = ['2026-07-11T09:30:00', '2026-09-19T09:30:00']
 const LONGRUN_VISIBLE_WINDOW_MS = 7 * 24 * 60 * 60 * 1000
 
 function nextLongrun() {

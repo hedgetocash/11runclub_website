@@ -2,8 +2,12 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
+import Image, { type StaticImageData } from 'next/image'
 import EnterBuildingImg from '../../reference/enter-building-cc-by-sa.jpg'
+import YpsomedLogo from '../../reference/ypsomed-logo.jpg'
+import SauconyLogo from '../../reference/saucony-logo.webp'
+import PeaqLogo from '../../reference/peaq-logo.webp'
+import SolidLogoWhite from '../../reference/solid-logo-white.png'
 
 const TICKET_URL =
 	'https://eventfrog.ch/de/p/sport-fitness/sonstige-veranstaltungen/dirty-laps-by-11runclub-7492980719297253257.html'
@@ -14,10 +18,12 @@ function Reveal({
 	children,
 	delay = 0,
 	style = {},
+	className = '',
 }: {
 	children: React.ReactNode
 	delay?: number
 	style?: React.CSSProperties
+	className?: string
 }) {
 	const ref = useRef<HTMLDivElement>(null)
 	useEffect(() => {
@@ -41,7 +47,7 @@ function Reveal({
 	return (
 		<div
 			ref={ref}
-			className="reveal"
+			className={`reveal ${className}`}
 			style={{ transitionDelay: `${delay}ms`, ...style }}
 		>
 			{children}
@@ -181,18 +187,32 @@ const NEBEN_DER_STRECKE = [
 	},
 ]
 
+// Sponsoren-Reihenfolge wie vom Club vorgegeben; alle vier mit offiziellen
+// Logodateien aus reference/.
+const SPONSORS: {
+	name: string
+	logo: StaticImageData
+	/** Nur als weisse Variante geliefert — für die helle Platte invertiert. */
+	invert?: boolean
+}[] = [
+	{ name: 'Saucony', logo: SauconyLogo },
+	{ name: 'PEAQ', logo: PeaqLogo },
+	{ name: 'Ypsomed', logo: YpsomedLogo },
+	{ name: 'SOL-ID', logo: SolidLogoWhite, invert: true },
+]
+
 export default function EnterHillclimbPage() {
 	return (
 		<>
 			{/* ── Hero ── */}
+			{/* Zweispaltig ab 900px (Text links, Sponsoren rechts), darunter
+			    gestapelt — Flex-Richtung steckt in der .hero-Klasse unten. */}
 			<section
+				className="hero"
 				style={{
 					background: 'var(--black)',
 					color: 'var(--chalk)',
 					minHeight: '100svh',
-					display: 'flex',
-					flexDirection: 'column',
-					justifyContent: 'center',
 					padding: 'clamp(60px,8vw,120px) clamp(20px,4vw,56px)',
 					position: 'relative',
 					overflow: 'hidden',
@@ -251,7 +271,9 @@ export default function EnterHillclimbPage() {
 					</g>
 				</svg>
 
-				<div style={{ position: 'relative', maxWidth: 860 }}>
+				{/* Breite wird jetzt pro Grid-Zelle geregelt (.hero__rest), damit
+				    die Sponsorenspalte neben dem Titel Platz hat */}
+				<div className="hero__main" style={{ position: 'relative' }}>
 					{/* Back link */}
 					<Reveal>
 						<Link
@@ -272,148 +294,280 @@ export default function EnterHillclimbPage() {
 						</Link>
 					</Reveal>
 
-					<Reveal delay={40}>
-						<div
-							style={{
-								display: 'inline-flex',
-								alignItems: 'center',
-								gap: 10,
-								fontFamily: 'var(--font-ibm-plex-mono)',
-								fontSize: 12,
-								letterSpacing: '0.2em',
-								color: 'var(--red)',
-								marginBottom: 24,
-							}}
-						>
-							<span
-								style={{
-									width: 34,
-									height: 2,
-									background: 'var(--red)',
-									display: 'inline-block',
-								}}
-							/>
-							TICKETS LIVE — UNSER RENNEN
+					{/* Zwei Spalten: Branding links, Sponsoren direkt daneben */}
+					<div className="hero__cols">
+						<div className="hero__title-cell">
+							<Reveal delay={40}>
+								<div
+									style={{
+										// block-level flex statt inline-flex: sonst sitzt
+										// der Kicker auf der Textgrundlinie seines Wrappers
+										// und läge tiefer als "Sponsored by"
+										display: 'flex',
+										alignItems: 'center',
+										gap: 10,
+										fontFamily: 'var(--font-ibm-plex-mono)',
+										fontSize: 12,
+										letterSpacing: '0.2em',
+										color: 'var(--red)',
+										marginBottom: 24,
+									}}
+								>
+									<span
+										style={{
+											width: 34,
+											height: 2,
+											background: 'var(--red)',
+											display: 'inline-block',
+										}}
+									/>
+									TICKETS LIVE — UNSER RENNEN
+								</div>
+							</Reveal>
+
+							<Reveal delay={80}>
+								<h1
+									style={{
+										fontFamily: 'var(--font-anton)',
+										fontSize: 'clamp(64px,13vw,200px)',
+										lineHeight: 0.88,
+										textTransform: 'uppercase',
+										letterSpacing: '-0.01em',
+										marginBottom: 16,
+									}}
+								>
+									<span style={{ color: 'var(--red)' }}>Dirty</span>
+									<br />
+									<span
+										style={{
+											color: 'transparent',
+											WebkitTextStroke: '2px var(--chalk)',
+										}}
+									>
+										Laps
+									</span>
+								</h1>
+							</Reveal>
 						</div>
-					</Reveal>
 
-					<Reveal delay={80}>
-						<h1
-							style={{
-								fontFamily: 'var(--font-anton)',
-								fontSize: 'clamp(64px,13vw,200px)',
-								lineHeight: 0.88,
-								textTransform: 'uppercase',
-								letterSpacing: '-0.01em',
-								marginBottom: 16,
-							}}
-						>
-							<span style={{ color: 'var(--red)' }}>Dirty</span>
-							<br />
-							<span
-								style={{
-									color: 'transparent',
-									WebkitTextStroke: '2px var(--chalk)',
-								}}
-							>
-								Laps
-							</span>
-						</h1>
-					</Reveal>
+						{/* Event-Details über die volle Breite, damit nichts umbricht */}
+						<div className="hero__rest">
+							<Reveal delay={120}>
+								<div
+									style={{
+										fontFamily: 'var(--font-ibm-plex-mono)',
+										fontSize: 'clamp(13px,1.5vw,18px)',
+										letterSpacing: '0.2em',
+										color: 'var(--chalk)',
+										marginTop: 20,
+									}}
+								>
+									BY 11RUNCLUB
+								</div>
+							</Reveal>
 
-					<Reveal delay={120}>
-						<div
-							style={{
-								fontFamily: 'var(--font-ibm-plex-mono)',
-								fontSize: 'clamp(13px,1.5vw,18px)',
-								letterSpacing: '0.2em',
-								color: 'var(--chalk)',
-								marginTop: 20,
-							}}
-						>
-							BY 11RUNCLUB
+							<Reveal delay={140}>
+								<div
+									style={{
+										fontFamily: 'var(--font-ibm-plex-mono)',
+										fontSize: 'clamp(13px,1.5vw,18px)',
+										letterSpacing: '0.14em',
+										color: 'rgba(244,241,235,0.7)',
+										lineHeight: 2,
+										marginTop: 28,
+										marginBottom: 48,
+									}}
+								>
+									FR 25.09.2026 · ENTER TECHNIKWELT, DERENDINGEN
+									<br />
+									4×400M-STAFFEL · TEAMS À 4 · K.O.-TURNIER
+								</div>
+							</Reveal>
+
+							<Reveal delay={200}>
+								<Countdown />
+							</Reveal>
+
+							<Reveal delay={280}>
+								<div
+									style={{
+										marginTop: 56,
+										padding: '24px 30px',
+										border: '1.5px dashed rgba(244,241,235,0.25)',
+										borderRadius: 16,
+										display: 'inline-block',
+									}}
+								>
+									<div
+										style={{
+											fontFamily: 'var(--font-ibm-plex-mono)',
+											fontSize: 11,
+											letterSpacing: '0.2em',
+											color: 'var(--red)',
+											marginBottom: 12,
+										}}
+									>
+										STATUS — TICKETS
+									</div>
+									<div
+										style={{
+											fontFamily: 'var(--font-anton)',
+											fontSize: 'clamp(28px,3.5vw,48px)',
+											textTransform: 'uppercase',
+											lineHeight: 0.95,
+											color: 'var(--chalk)',
+										}}
+									>
+										CHF 20.–/Person
+									</div>
+									<p
+										style={{
+											fontFamily: 'var(--font-archivo)',
+											fontSize: 14,
+											color: 'rgba(244,241,235,0.55)',
+											marginTop: 12,
+											maxWidth: 300,
+											lineHeight: 1.6,
+										}}
+									>
+										Team-Ticket à 4 Plätze: CHF 80.–. Limitiert auf 30
+										Teams — sicher dir deins.
+									</p>
+									<a
+										href={TICKET_URL}
+										target="_blank"
+										rel="noopener noreferrer"
+										className="btn btn--solid"
+										style={{ marginTop: 20, display: 'inline-block' }}
+									>
+										Tickets sichern →
+									</a>
+								</div>
+							</Reveal>
 						</div>
-					</Reveal>
 
-					<Reveal delay={140}>
-						<div
-							style={{
-								fontFamily: 'var(--font-ibm-plex-mono)',
-								fontSize: 'clamp(13px,1.5vw,18px)',
-								letterSpacing: '0.14em',
-								color: 'rgba(244,241,235,0.7)',
-								lineHeight: 2,
-								marginTop: 28,
-								marginBottom: 48,
-							}}
+						{/* Sponsoren — zweite Spalte, Oberkante bündig mit dem Titel */}
+						<Reveal
+							delay={340}
+							className="hero__sponsors-cell"
+							style={{ position: 'relative' }}
 						>
-							FR 25.09.2026 · ENTER TECHNIKWELT, DERENDINGEN
-							<br />
-							4×400M-STAFFEL · TEAMS À 4 · K.O.-TURNIER
-						</div>
-					</Reveal>
-
-					<Reveal delay={200}>
-						<Countdown />
-					</Reveal>
-
-					<Reveal delay={280}>
-						<div
-							style={{
-								marginTop: 56,
-								padding: '24px 30px',
-								border: '1.5px dashed rgba(244,241,235,0.25)',
-								borderRadius: 16,
-								display: 'inline-block',
-							}}
-						>
-							<div
-								style={{
-									fontFamily: 'var(--font-ibm-plex-mono)',
-									fontSize: 11,
-									letterSpacing: '0.2em',
-									color: 'var(--red)',
-									marginBottom: 12,
-								}}
-							>
-								STATUS — TICKETS
-							</div>
-							<div
-								style={{
-									fontFamily: 'var(--font-anton)',
-									fontSize: 'clamp(28px,3.5vw,48px)',
-									textTransform: 'uppercase',
-									lineHeight: 0.95,
-									color: 'var(--chalk)',
-								}}
-							>
-								CHF 20.–/Person
-							</div>
-							<p
-								style={{
-									fontFamily: 'var(--font-archivo)',
-									fontSize: 14,
-									color: 'rgba(244,241,235,0.55)',
-									marginTop: 12,
-									maxWidth: 300,
-									lineHeight: 1.6,
-								}}
-							>
-								Team-Ticket à 4 Plätze: CHF 80.–. Limitiert auf 30
-								Teams — sicher dir deins.
-							</p>
-							<a
-								href={TICKET_URL}
-								target="_blank"
-								rel="noopener noreferrer"
-								className="btn btn--solid"
-								style={{ marginTop: 20, display: 'inline-block' }}
-							>
-								Tickets sichern →
-							</a>
-						</div>
-					</Reveal>
+							<aside className="hero__sponsors" aria-label="Sponsoren">
+								<div className="hero__sponsors-label">Sponsored by</div>
+								<ul className="hero__sponsors-list">
+									{SPONSORS.map(({ name, logo, invert }) => (
+										<li key={name} className="hero__sponsors-item">
+											<Image
+												src={logo}
+												alt={name}
+												sizes="(max-width: 900px) 45vw, 390px"
+												style={{
+													// begrenzt in beide Richtungen —
+													// alle Logos landen dadurch auf
+													// derselben optischen Höhe
+													maxWidth: '100%',
+													maxHeight: '100%',
+													width: 'auto',
+													height: 'auto',
+													objectFit: 'contain',
+													// Saucony, PEAQ und Ypsomed liegen mit
+													// weissem Hintergrund vor; multiply lässt
+													// ihn mit der Chalk-Platte verschmelzen.
+													mixBlendMode: 'multiply',
+													// SOL-ID gibt es nur in Weiss —
+													// für die helle Platte umgedreht.
+													...(invert
+														? { filter: 'invert(1)' }
+														: {}),
+												}}
+											/>
+										</li>
+									))}
+								</ul>
+							</aside>
+						</Reveal>
+					</div>
 				</div>
+
+				<style>{`
+					.hero {
+						display: flex;
+						flex-direction: column;
+						justify-content: center;
+					}
+					/* Zeile 1: Titel | Sponsoren (Oberkanten bündig durch
+					   align-items:start). Zeile 2: Event-Details über beide
+					   Spalten, damit Datum und Countdown nicht umbrechen. */
+					.hero__cols {
+						display: grid;
+						grid-template-columns: auto auto;
+						justify-content: start;
+						column-gap: clamp(80px,16vw,260px);
+						align-items: start;
+					}
+					.hero__title-cell { grid-column: 1; grid-row: 1; min-width: 0; }
+					.hero__sponsors-cell { grid-column: 2; grid-row: 1; }
+					.hero__rest {
+						grid-column: 1 / -1;
+						grid-row: 2;
+						max-width: 860px;
+					}
+					.hero__sponsors {
+						width: clamp(240px,27vw,390px);
+					}
+					.hero__sponsors-label {
+						font-family: var(--font-ibm-plex-mono), monospace;
+						font-size: clamp(11px,0.85vw,12px);
+						letter-spacing: 0.2em;
+						text-transform: uppercase;
+						color: rgba(244,241,235,0.45);
+						padding-bottom: 12px;
+						margin-bottom: 16px;
+						border-bottom: 1px solid rgba(244,241,235,0.16);
+					}
+					.hero__sponsors-list {
+						list-style: none;
+						margin: 0;
+						padding: 0;
+						display: flex;
+						flex-direction: column;
+						gap: clamp(10px,1vw,15px);
+					}
+					.hero__sponsors-item {
+						background: var(--chalk);
+						border-radius: 12px;
+						height: clamp(62px,5.6vw,86px);
+						padding: 12px 22px;
+						display: flex;
+						align-items: center;
+						justify-content: center;
+						/* hält den multiply-Blend der Logos auf der Platte */
+						isolation: isolate;
+					}
+					@media (max-width: 900px) {
+						/* einspaltig: Sponsoren rutschen unter den Hero-Text */
+						.hero__cols { grid-template-columns: 1fr; }
+						.hero__title-cell,
+						.hero__sponsors-cell,
+						.hero__rest {
+							grid-column: 1;
+							grid-row: auto;
+						}
+						.hero__sponsors {
+							width: 100%;
+							max-width: 440px;
+							margin-top: 44px;
+						}
+						.hero__sponsors-list {
+							flex-direction: row;
+							flex-wrap: wrap;
+						}
+						.hero__sponsors-item {
+							flex: 1 1 calc(50% - 5px);
+							min-width: 130px;
+						}
+					}
+				`}</style>
 			</section>
 
 			{/* ── Race Info ── */}
