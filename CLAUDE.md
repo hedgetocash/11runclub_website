@@ -23,7 +23,7 @@ Instagram-Auftritt und Linktree des Clubs recherchiert. Lies zuerst
 ## Fakten über den Club (Quelle: Instagram-Bio & Posts, Juni 2026)
 
 - „Dein RUNCLUB in Solothurn." — über 1’111 Instagram-Follower, über 300 in der
-  WhatsApp-Community, gegründet ~2025 (Stand Dezember 2026)
+  WhatsApp-Community, über 200 im Strava-Club, gegründet ~2025 (Stand Dezember 2026)
 - **Social Run** (früher "Tuesday Run", Juli 2026 umbenannt): jeden Dienstag 18:30,
   Treffpunkt SOL-ID Athletes World, Klosterplatz 6, 4500 Solothurn. Distanzen 6 & 10 km,
   Pace 6:00 bzw. 5:30 min/km. Dienstags wechseln sich der lockere Social Run und ein
@@ -38,8 +38,9 @@ Instagram-Auftritt und Linktree des Clubs recherchiert. Lies zuerst
   `/enter-hillclimb` leitet per Redirect dorthin) ist jetzt Rückblick 2026 + Teaser.
   **Dirty Laps 2027: Save the Date FR 24.09.2027** — sonst steht noch nichts fest
   (Ort, Startzeit, Format, Tickets): nichts erfinden, „Infos folgen".
-  Impressionen-Fotos 2026: nach `public/dirty-laps-2026/` legen und im `PHOTOS`-Array
-  in `app/dirty-laps/page.tsx` eintragen (ohne `src` = Platzhalter-Kachel).
+  Impressionen 2026: 18 echte Club-Fotos in `public/dirty-laps-2026/` (01–18, Reihenfolge
+  = Ablauf des Abends), eingebunden als Foto-Stapel (`PhotoStack`) mit Mini-Vorschau
+  aller Bilder. Weitere Fotos: Datei dazulegen + Zeile im `PHOTOS`-Array ergänzen.
 - Partner: SOL-ID Athletes World (Treffpunkt/Supporter), peaq hydration („Hydrated by")
 - Linktree (linktr.ee/11RUNCLUB) enthält nur: WhatsApp Community + Strava Club.
   Die Website soll das Linktree als Link-in-Bio ersetzen.

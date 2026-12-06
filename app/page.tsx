@@ -744,7 +744,7 @@ function StravaSection() {
 					}}
 				>
 					{[
-						{ val: '150+', lbl: 'MEMBERS' },
+						{ val: '200+', lbl: 'MEMBERS' },
 						{ val: 'Weekly', lbl: 'Runs' },
 					].map(({ val, lbl }, i) => (
 						<Reveal key={lbl} delay={i * 80}>
