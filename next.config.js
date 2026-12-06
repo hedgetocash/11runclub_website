@@ -5,6 +5,17 @@ const nextConfig = {
   experimental: {
     optimizeCss: false,
   },
+  // Alte Event-URL (Insta-Bio, EventFrog, geteilte Links) leitet auf die
+  // neue Dirty-Laps-Seite weiter.
+  async redirects() {
+    return [
+      {
+        source: '/enter-hillclimb',
+        destination: '/dirty-laps',
+        permanent: true,
+      },
+    ]
+  },
 }
 
 module.exports = nextConfig

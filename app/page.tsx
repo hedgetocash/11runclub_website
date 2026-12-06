@@ -528,7 +528,7 @@ function PinnedEvent() {
 				<section className="pin-event" ref={eventRef}>
 					<div className="pin-event__circle" aria-hidden="true" />
 					<div className="kicker kicker--chalk">
-						Tickets live — By 11RUNCLUB
+						Rewind 2026 — Save the Date 2027
 					</div>
 					<div className="pin-event__big">
 						Dirty
@@ -551,17 +551,21 @@ function PinnedEvent() {
 								lineHeight: 2.1,
 							}}
 						>
-							FR 25.09.2026 — ENTER TECHNIKWELT, DERENDINGEN
+							2026 — DANKE, DERENDINGEN!
 							<br />
 							4×400M-STAFFEL — K.O.-TURNIER
 							<br />
-							30 TEAMS — AB CHF 20.–
+							SAVE THE DATE — FR 24.09.2027
 						</div>
 						<Link
-							href="/enter-hillclimb"
+							href="/dirty-laps"
 							className="btn btn--chalk"
+							style={{
+								background: 'var(--chalk)',
+								color: 'var(--red)',
+							}}
 						>
-							Zur Race-Page →
+							Rückblick &amp; 2027 →
 						</Link>
 					</div>
 				</section>
@@ -1195,7 +1199,7 @@ const FAQ_ITEMS = [
 	},
 	{
 		q: 'Was ist Dirty Laps?',
-		a: 'Unser eigenes Rennen: eine 4×400m-Staffel im K.O.-Format, rauf aufs Parkdeck der ENTER Technikwelt Derendingen und wieder runter. Am 25.09.2026, max. 30 Teams. Alle Details und Tickets findest du auf der Event-Seite.',
+		a: 'Unser eigenes Rennen: eine 4×400m-Staffel im K.O.-Format. Die erste Ausgabe lief am 25.09.2026 auf der Rampe der ENTER Technikwelt Derendingen — rauf aufs Parkdeck und wieder runter. Save the Date: Dirty Laps 2027 steigt am Freitag, 24.09.2027. Rückblick und alle Infos findest du auf der Event-Seite.',
 	},
 ]
 
@@ -1713,7 +1717,7 @@ export default function HomePage() {
 					>
 						Du und über
 						<br />
-						900 Läufer:innen.
+						1’111 Läufer:innen.
 					</h2>
 				</Reveal>
 				<Reveal delay={120}>

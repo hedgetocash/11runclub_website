@@ -22,7 +22,8 @@ Instagram-Auftritt und Linktree des Clubs recherchiert. Lies zuerst
 
 ## Fakten über den Club (Quelle: Instagram-Bio & Posts, Juni 2026)
 
-- „Dein RUNCLUB in Solothurn." — über 900 Follower, gegründet ~2025 (Stand Juli 2026)
+- „Dein RUNCLUB in Solothurn." — über 1’111 Instagram-Follower, über 300 in der
+  WhatsApp-Community, gegründet ~2025 (Stand Dezember 2026)
 - **Social Run** (früher "Tuesday Run", Juli 2026 umbenannt): jeden Dienstag 18:30,
   Treffpunkt SOL-ID Athletes World, Klosterplatz 6, 4500 Solothurn. Distanzen 6 & 10 km,
   Pace 6:00 bzw. 5:30 min/km. Dienstags wechseln sich der lockere Social Run und ein
@@ -30,20 +31,23 @@ Instagram-Auftritt und Linktree des Clubs recherchiert. Lies zuerst
 - **Longrun:** 1× im Monat an einem Samstag, 09:30, wahlweise 10 oder 15 km, Start vor dem SOL-ID
 - **Keine Anmeldung nötig** (für die wöchentlichen Runs) — zentrale Botschaft, immer kommunizieren
 - Slogan: **RUN TOGETHER. IMPROVE TOGETHER. ENJOY TOGETHER.**
-- **The Maze by Saucony x 11RUNCLUB** — das eigene Rennen des Clubs (Datum aus Insta-Highlight
-  „SAVE THE DATE": **FR 25.09.2026**): Staffel-Rennen in 4er-Teams in der ENTER
-  Technikwelt Derendingen, die Rampen rauf aufs Parkdeck und runter, ziemlich steil,
-  100+ Teilnehmende. Startzeit/Reglement/Anmeldung: **Infos folgen** — auf der
-  Landing Page (`preview/enter-hillclimb.html`) nichts erfinden, Platzhalter
-  „Infos folgen" stehen lassen, bis der Club Details liefert.
+- **Dirty Laps by 11RUNCLUB** (früher Arbeitstitel „The Maze") — das eigene Rennen des
+  Clubs: 4×400m-Staffel in 4er-Teams, K.O.-Modus (Quali → Viertel → Halb → Final), die
+  Rampe der ENTER Technikwelt Derendingen rauf aufs Parkdeck und wieder runter.
+  **Ausgabe 2026 gelaufen am FR 25.09.2026.** Seite `/dirty-laps` (alte URL
+  `/enter-hillclimb` leitet per Redirect dorthin) ist jetzt Rückblick 2026 + Teaser.
+  **Dirty Laps 2027: Save the Date FR 24.09.2027** — sonst steht noch nichts fest
+  (Ort, Startzeit, Format, Tickets): nichts erfinden, „Infos folgen".
+  Impressionen-Fotos 2026: nach `public/dirty-laps-2026/` legen und im `PHOTOS`-Array
+  in `app/dirty-laps/page.tsx` eintragen (ohne `src` = Platzhalter-Kachel).
 - Partner: SOL-ID Athletes World (Treffpunkt/Supporter), peaq hydration („Hydrated by")
 - Linktree (linktr.ee/11RUNCLUB) enthält nur: WhatsApp Community + Strava Club.
   Die Website soll das Linktree als Link-in-Bio ersetzen.
 - Zusätzlich sollte eine eigene Team-Seite entstehen, die Anna, Emma, Nils und Noa
   mit kurzen Beschreibungen vorstellt. Die Community-Zahlen sind bereits stark:
-  aktuell über 900 Follower und rund 250 Personen in der WhatsApp-Community.
+  aktuell über 1’111 Follower und über 300 Personen in der WhatsApp-Community.
   Läufer:innen-Zahl auf der Website immer als Untergrenze kommunizieren
-  („über 900", nicht als exakter Wert).
+  („über 1’111", nicht als exakter Wert).
 - Tonalität: Deutsch, Du-Form, locker, niederschwellig (Insta-Captions teils Schweizerdeutsch,
   Website aber Hochdeutsch)
 

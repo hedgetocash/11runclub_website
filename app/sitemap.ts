@@ -23,7 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 			priority: 0.6,
 		},
 		{
-			url: `${BASE_URL}/enter-hillclimb`,
+			url: `${BASE_URL}/dirty-laps`,
 			lastModified: new Date(),
 			changeFrequency: 'monthly',
 			priority: 0.7,

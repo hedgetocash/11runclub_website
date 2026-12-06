@@ -55,7 +55,9 @@ export default function Footer() {
       >
         <span>© 2026 11RUNCLUB — SOLOTHURN</span>
         <span>SUPPORTED BY SOL-ID ATHLETES WORLD · HYDRATED BY PEAQ HYDRATION</span>
-        <div style={{ display: 'flex', gap: 24 }}>
+        {/* flexWrap + minWidth 0: auf dem Handy brechen die Links um, statt
+            rechts aus dem Bild zu laufen (vorher waren Team/Partner nicht antippbar) */}
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px 24px', minWidth: 0, maxWidth: '100%' }}>
           <a
             href="https://instagram.com/11.runclub"
             target="_blank"

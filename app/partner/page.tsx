@@ -219,7 +219,7 @@ export default function PartnerPage() {
 							}}
 						>
 							Der 11RUNCLUB ist Solothurns aktivste Laufcommunity.
-							Über 900 engagierte Läufer:innen auf Instagram, 250+
+							Über 1’111 engagierte Läufer:innen auf Instagram, 300+
 							Personen in unserer WhatsApp-Community — real,
 							lokal, wöchentlich aktiv.
 						</p>
@@ -263,7 +263,7 @@ export default function PartnerPage() {
 				>
 					<Reveal>
 						<StatBlock
-							val="900+"
+							val="1’111+"
 							label="INSTAGRAM FOLLOWER"
 							sub="@11.runclub"
 							accent="var(--red)"
@@ -271,7 +271,7 @@ export default function PartnerPage() {
 					</Reveal>
 					<Reveal delay={60}>
 						<StatBlock
-							val="250+"
+							val="300+"
 							label="WHATSAPP MEMBERS"
 							sub="Aktive Community"
 							accent="var(--chalk)"
@@ -638,7 +638,7 @@ export default function PartnerPage() {
 								<br />
 								📅 52 Social Runs/Jahr + Spezial-Events
 								<br />
-								👥 900+ Insta · 250+ WhatsApp
+								👥 1’111+ Insta · 300+ WhatsApp
 								<br />
 								🎯 Zielgruppe: Sportbegeisterte
 							</div>
