@@ -1,8 +1,9 @@
 # 11RUNCLUB Website — Projekt-Kontext
 
 Website für den 11RUNCLUB, einen Runclub in Solothurn (Schweiz), Instagram: @11.runclub.
-Live-Preview: https://11runclub.vercel.app · Repo: https://github.com/FelixKunzJr/11runclub
-(Vercel ist mit dem Repo verbunden: Push auf `main` → Production-Deploy, PRs → Preview-URLs.)
+Live: https://www.11runclub.ch · Repo: https://github.com/hedgetocash/11runclub_website
+(Vercel-Projekt `11runclub-website` ist mit dem Repo verbunden: Push auf `main` →
+Production-Deploy auf 11runclub.ch, andere Branches/PRs → Preview-URLs.)
 Dieses Dokument ist die Wissensbasis: Alles hier wurde im Juni 2026 direkt aus dem
 Instagram-Auftritt und Linktree des Clubs recherchiert. Lies zuerst
 `corporate-design.md` (CI) und `website-concept.md` (Seitenkonzept) — sie sind verbindlich.
@@ -109,4 +110,4 @@ wurde entfernt (Juli 2026) — Anhang nicht wieder einführen.
 - Texte: Deutsch, Du-Form, kurz. „Keine Anmeldung nötig" prominent halten.
 - Geplanter Stack für die echte Site: Next.js App Router + Tailwind auf Vercel;
   Events anfangs als JSON/Markdown im Repo, CMS (Sanity) erst wenn das Team selbst pflegen will.
-- Vercel-Deployment: statisch aus `preview/` (siehe `vercel.json`).
+- Vercel-Deployment: Next.js-Build (siehe `vercel.json`); `preview/` ist nur noch der alte statische Mock.
