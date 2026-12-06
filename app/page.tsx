@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
+import PhotoStack, { PHOTOS_2026 } from '@/components/PhotoStack'
 import ShirtImg from '../reference/shirt.jpg'
 import FrontRunImg from '../reference/frontrun.jpg'
 import RunLineImg from '../reference/runline.jpg'
@@ -443,134 +444,214 @@ function RouteMap() {
 	)
 }
 
-/* ─── Pinned Event Section ───────────────────────────────────────────────────── */
-function PinnedEvent() {
-	const pinRef = useRef<HTMLDivElement>(null)
-	const eventRef = useRef<HTMLElement>(null)
+/* ─── Dirty Laps 2027 — Loading ─────────────────────────────────────────────── */
+// Ladebalken = Anteil der Zeit zwischen Dirty Laps 2026 (25.09.2026) und
+// 2027 (24.09.2027), der schon vorbei ist. Wird erst im Browser berechnet,
+// damit Server- und Client-HTML gleich bleiben.
+const DL_PREV = new Date(2026, 8, 25)
+const DL_NEXT = new Date(2027, 8, 24)
+
+function DirtyLaps2027Loading() {
+	const [pct, setPct] = useState<number | null>(null)
 
 	useEffect(() => {
-		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-			return
-		const pin = pinRef.current
-		const ev = eventRef.current
-		if (!pin || !ev) return
-
-		const clamp01 = (v: number) => Math.min(1, Math.max(0, v))
-		const stage = (p: number, a: number, b: number) =>
-			clamp01((p - a) / (b - a))
-
-		let ticking = false
-		function update() {
-			ticking = false
-			const r = pin!.getBoundingClientRect()
-			const p = clamp01(-r.top / (r.height - window.innerHeight))
-			ev!.style.setProperty('--p', String(p))
-			ev!.style.setProperty('--p1', String(stage(p, 0, 0.35)))
-			ev!.style.setProperty('--p2', String(stage(p, 0.25, 0.6)))
-		}
-
-		const onScroll = () => {
-			if (!ticking) {
-				ticking = true
-				requestAnimationFrame(update)
-			}
-		}
-		window.addEventListener('scroll', onScroll, { passive: true })
-		update()
-		return () => window.removeEventListener('scroll', onScroll)
+		const total = DL_NEXT.getTime() - DL_PREV.getTime()
+		const done = Date.now() - DL_PREV.getTime()
+		setPct(Math.min(100, Math.max(0, Math.floor((done / total) * 100))))
 	}, [])
 
 	return (
-		<>
-			<style>{`
-        .pin-wrap { height: 170svh; position: relative; }
-        .pin-event {
-          position: sticky; top: 0;
-          min-height: 100svh;
-          display: flex; flex-direction: column; justify-content: center;
-          background: var(--red); color: var(--chalk);
-          padding: clamp(70px,10vw,140px) clamp(20px,4vw,56px);
-          overflow: hidden;
-        }
-        .pin-event__big {
-          font-family: var(--font-anton); text-transform: uppercase;
-          line-height: 0.9;
-          font-size: clamp(58px, 11vw, 170px);
-          margin-top: 28px;
-          transform: translateY(calc((1 - var(--p1, 0)) * 60px));
-        }
-        .pin-event__row {
-          transform: translateY(calc((1 - var(--p2, 0)) * 36px));
-          display: flex; justify-content: space-between;
-          align-items: flex-end; flex-wrap: wrap;
-          gap: 28px; margin-top: 44px;
-          border-top: 1.5px solid rgba(244,241,235,0.5);
-          padding-top: 28px;
-        }
-        .pin-event__circle {
-          position: absolute; right: -8%; top: 8%;
-          width: clamp(180px,26vw,380px); aspect-ratio: 1;
-          border-radius: 50%;
-          background:
-            radial-gradient(circle at 30% 35%, rgba(244,241,235,0.32), transparent 55%),
-            linear-gradient(125deg, #7e1f17, #3c0f0b 60%);
-          box-shadow: inset 0 0 0 10px var(--red), inset 0 0 0 12px rgba(244,241,235,0.6);
-          transform: rotate(calc(var(--p, 0) * 14deg)) scale(calc(.9 + var(--p, 0) * .14));
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .pin-wrap { height: auto; }
-          .pin-event { position: static; min-height: 0; }
-          .pin-event__big, .pin-event__row { transform: none; }
-          .pin-event__circle { transform: none; }
-        }
-      `}</style>
-			<div className="pin-wrap" id="events" ref={pinRef}>
-				<section className="pin-event" ref={eventRef}>
-					<div className="pin-event__circle" aria-hidden="true" />
-					<div className="kicker kicker--chalk">
-						Rewind 2026 — Save the Date 2027
-					</div>
-					<div className="pin-event__big">
-						Dirty
-						<br />
-						<span
-							style={{
-								color: 'transparent',
-								WebkitTextStroke: '2px var(--chalk)',
-							}}
-						>
-							Laps
+		<section
+			id="events"
+			style={{
+				scrollMarginTop: 100,
+				background: 'var(--red)',
+				color: 'var(--chalk)',
+				padding: 'clamp(56px,7vw,96px) clamp(20px,4vw,56px)',
+				position: 'relative',
+				overflow: 'hidden',
+			}}
+		>
+			<Reveal>
+				<div className="kicker kicker--chalk">Unser Rennen</div>
+			</Reveal>
+			<Reveal delay={60}>
+				<h2
+					style={{
+						fontFamily: 'var(--font-anton)',
+						fontSize: 'clamp(44px,7vw,104px)',
+						lineHeight: 0.9,
+						textTransform: 'uppercase',
+					}}
+				>
+					Dirty Laps{' '}
+					<span
+						style={{
+							color: 'transparent',
+							WebkitTextStroke: '2px var(--chalk)',
+						}}
+					>
+						2027
+					</span>
+				</h2>
+			</Reveal>
+
+			<Reveal delay={120}>
+				<div style={{ maxWidth: 720, marginTop: 32 }}>
+					<div
+						style={{
+							display: 'flex',
+							justifyContent: 'space-between',
+							fontFamily: 'var(--font-ibm-plex-mono)',
+							fontSize: 13,
+							letterSpacing: '0.2em',
+							marginBottom: 10,
+						}}
+					>
+						<span className="dl-loading">LOADING</span>
+						<span style={{ fontVariantNumeric: 'tabular-nums' }}>
+							{pct === null ? '' : `${pct}%`}
 						</span>
 					</div>
-					<div className="pin-event__row">
+					<div
+						role="progressbar"
+						aria-label="Dirty Laps 2027 lädt"
+						aria-valuemin={0}
+						aria-valuemax={100}
+						aria-valuenow={pct ?? undefined}
+						aria-valuetext={
+							pct === null
+								? 'Countdown bis Dirty Laps 2027 am 24.09.2027'
+								: `${pct} % der Zeit bis Dirty Laps 2027 am 24.09.2027`
+						}
+						style={{
+							height: 14,
+							borderRadius: 999,
+							background: 'rgba(244,241,235,0.22)',
+							overflow: 'hidden',
+						}}
+					>
 						<div
-							style={{
-								fontFamily: 'var(--font-ibm-plex-mono)',
-								fontSize: 14,
-								letterSpacing: '0.14em',
-								lineHeight: 2.1,
-							}}
-						>
-							2026 — DANKE, DERENDINGEN!
-							<br />
-							4×400M-STAFFEL — K.O.-TURNIER
-							<br />
-							SAVE THE DATE — FR 24.09.2027
-						</div>
-						<Link
-							href="/dirty-laps"
-							className="btn btn--chalk"
-							style={{
-								background: 'var(--chalk)',
-								color: 'var(--red)',
-							}}
-						>
-							Rückblick &amp; 2027 →
-						</Link>
+							className="dl-loading__bar"
+							style={{ width: `${pct ?? 0}%` }}
+						/>
 					</div>
-				</section>
-			</div>
-		</>
+				</div>
+			</Reveal>
+
+			<Reveal delay={180}>
+				<div
+					style={{
+						display: 'flex',
+						justifyContent: 'space-between',
+						alignItems: 'flex-end',
+						flexWrap: 'wrap',
+						gap: 24,
+						marginTop: 36,
+						paddingTop: 24,
+						borderTop: '1.5px solid rgba(244,241,235,0.45)',
+					}}
+				>
+					<div
+						style={{
+							fontFamily: 'var(--font-ibm-plex-mono)',
+							fontSize: 14,
+							letterSpacing: '0.14em',
+							lineHeight: 2,
+						}}
+					>
+						SAVE THE DATE — FR 24.09.2027
+						<br />
+						<span style={{ opacity: 0.75 }}>ALLE INFOS FOLGEN</span>
+					</div>
+					<Link
+						href="/dirty-laps#save-the-date-2027"
+						className="btn btn--chalk"
+						style={{ background: 'var(--chalk)', color: 'var(--red)' }}
+					>
+						Save the Date →
+					</Link>
+				</div>
+			</Reveal>
+
+			<style dangerouslySetInnerHTML={{ __html: `
+				.dl-loading::after {
+					content: '...';
+					display: inline-block;
+					width: 2.2em;
+					text-align: left;
+					animation: dl-dots 1.4s steps(4, end) infinite;
+				}
+				@keyframes dl-dots {
+					0% { content: ''; }
+					25% { content: '.'; }
+					50% { content: '..'; }
+					75%, 100% { content: '...'; }
+				}
+				.dl-loading__bar {
+					height: 100%;
+					border-radius: 999px;
+					background: var(--chalk);
+					transition: width 1.4s cubic-bezier(0.5, 0, 0.2, 1);
+				}
+				@media (prefers-reduced-motion: reduce) {
+					.dl-loading::after { animation: none; content: '...'; }
+					.dl-loading__bar { transition: none; }
+				}
+			` }} />
+		</section>
+	)
+}
+
+/* ─── Dirty Laps 2026 — Wrapped ──────────────────────────────────────────────── */
+function DirtyLaps2026Wrapped() {
+	return (
+		<section
+			id="dirty-laps-2026"
+			style={{
+				background: 'var(--chalk)',
+				padding: 'clamp(70px,10vw,130px) clamp(20px,4vw,56px)',
+				scrollMarginTop: 100,
+			}}
+		>
+			<Reveal>
+				<div className="kicker">Dirty Laps 2026 — Wrapped</div>
+			</Reveal>
+			<Reveal delay={60}>
+				<h2
+					style={{
+						fontFamily: 'var(--font-anton)',
+						fontSize: 'clamp(44px,7vw,100px)',
+						lineHeight: 0.95,
+						textTransform: 'uppercase',
+						marginBottom: 48,
+					}}
+				>
+					So sah&rsquo;s
+					<br />
+					<span
+						style={{
+							color: 'transparent',
+							WebkitTextStroke: '2px var(--black)',
+						}}
+					>
+						aus.
+					</span>
+				</h2>
+			</Reveal>
+
+			<Reveal delay={100}>
+				<PhotoStack photos={PHOTOS_2026} />
+			</Reveal>
+
+			<Reveal delay={120}>
+				<div style={{ marginTop: 48 }}>
+					<Link href="/dirty-laps" className="btn btn--ghost">
+						Ganzer Rückblick →
+					</Link>
+				</div>
+			</Reveal>
+		</section>
 	)
 }
 
@@ -1666,8 +1747,9 @@ export default function HomePage() {
 				`}</style>
 			</section>
 
-			{/* ── Pinned Event ── */}
-			<PinnedEvent />
+			{/* ── Dirty Laps 2027 (Teaser) + 2026 Wrapped (Fotos) ── */}
+			<DirtyLaps2027Loading />
+			<DirtyLaps2026Wrapped />
 
 			{/* ── Join ── */}
 			<section

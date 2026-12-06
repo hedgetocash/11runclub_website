@@ -102,7 +102,9 @@ wurde entfernt (Juli 2026) — Anhang nicht wieder einführen.
   (Ein früherer „?"-Mystery-Ansatz wurde vom Club verworfen — nicht wieder einführen.)
 - **Scroll-Animationen dosiert** (Club mag die Apple-Scroll-Mechanik, Juni 2026):
   Scroll-Reveals überall okay; _ein_ gepinnter scrollgesteuerter Moment pro Seite
-  (aktuell die Event-Sektion). Kein Scroll-Hijacking, nur transform/opacity animieren.
+  (die frühere gepinnte Event-Sektion der Homepage wurde im Dez. 2026 durch den
+  Teaser „Dirty Laps 2027 – Loading“ + „Dirty Laps 2026 – Wrapped“-Fotostapel ersetzt).
+  Kein Scroll-Hijacking, nur transform/opacity animieren.
 - Keine Stock-Fotos. Nur echte Club-Fotos (Originale beim Team anfragen, Insta-Screenshots reichen nicht).
 - Rot braucht Ruhe drumherum: pro Sektion eine dominante Grundfläche (Chalk/Black/Red).
 - Headlines: Anton, Versalien, line-height ~0.9, dürfen am Rand anschneiden.
